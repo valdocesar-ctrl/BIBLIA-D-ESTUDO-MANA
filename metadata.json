@@ -1,0 +1,6 @@
+{
+  "name": "Bíblia Filament Multiversões",
+  "description": "Estudo bíblico inspirado no ecossistema Filament com múltiplas versões bíblicas (NVT, NVI, ARA, ACF, KJV), notas de estudo, reflexões, mapas e perfis.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

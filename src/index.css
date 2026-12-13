@@ -1,0 +1,396 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --mana-bg-top: #0B1A3A;
+  --mana-bg-bottom: #060B1A;
+  --mana-ink: #EDE8DC;
+  --mana-gold: #C9A24B;
+  --mana-gold-rgb: 201, 162, 75;
+}
+
+html,
+body {
+  background-color: #060B1A;
+  background-image: linear-gradient(180deg, #0B1A3A 0%, #060B1A 100%);
+  background-attachment: fixed;
+  color: #EDE8DC;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Seleção de texto com alto contraste adaptada por tema */
+::selection {
+  background-color: rgba(201, 162, 75, 0.28);
+  color: #EDE8DC;
+  -webkit-text-fill-color: #EDE8DC;
+}
+
+.wallpaper-branco ::selection,
+.wallpaper-branco-suave ::selection,
+.wallpaper-areia ::selection {
+  background-color: rgba(154, 116, 32, 0.24) !important;
+  color: #1F1F1F !important;
+  -webkit-text-fill-color: #1F1F1F !important;
+}
+
+.wallpaper-sepia ::selection,
+.wallpaper-palha ::selection {
+  background-color: rgba(138, 101, 24, 0.24) !important;
+  color: #3B2F20 !important;
+  -webkit-text-fill-color: #3B2F20 !important;
+}
+
+.wallpaper-grafite ::selection,
+.wallpaper-azul ::selection,
+.wallpaper-marrom ::selection,
+.wallpaper-preto ::selection,
+.wallpaper-escuro ::selection {
+  background-color: rgba(201, 162, 75, 0.28) !important;
+  color: #EDE8DC !important;
+  -webkit-text-fill-color: #EDE8DC !important;
+}
+
+/* Tipografia bíblica: Lora / Source Serif 4, peso 400, entrelinha 1.75, medida ~65ch, sem hifenização */
+.bible-scripture-text {
+  max-width: 65ch;
+  margin-left: auto;
+  margin-right: auto;
+  font-weight: 400;
+  line-height: 1.75;
+  hyphens: none !important;
+  -webkit-hyphens: none !important;
+  -ms-hyphens: none !important;
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+
+/* Linha fina dourada que desaparece suavemente nas pontas */
+.mana-gold-hairline {
+  height: 1px;
+  width: 100%;
+  background: linear-gradient(
+    90deg,
+    rgba(var(--mana-gold-rgb), 0) 0%,
+    rgba(var(--mana-gold-rgb), 0.58) 50%,
+    rgba(var(--mana-gold-rgb), 0) 100%
+  );
+  transition: background 360ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.liquid-glass-verse {
+  position: relative;
+  transition: background-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.bible-verse-spotlight-dark {
+  color: #EDE8DC !important;
+  -webkit-text-fill-color: #EDE8DC;
+}
+
+.bible-verse-spotlight-light {
+  color: #1F1F1F !important;
+  -webkit-text-fill-color: #1F1F1F;
+}
+
+.wallpaper-sepia .bible-verse-spotlight-light,
+.wallpaper-palha .bible-verse-spotlight-light {
+  color: #3B2F20 !important;
+  -webkit-text-fill-color: #3B2F20;
+}
+
+/* Letra capitular: serifada decorativa dourada com sombra suave */
+.bible-drop-cap {
+  font-family: 'Cinzel', 'Playfair Display', Georgia, serif;
+  color: var(--mana-gold);
+  -webkit-text-fill-color: var(--mana-gold);
+  text-shadow: 0 2px 14px rgba(var(--mana-gold-rgb), 0.32), 0 0 24px rgba(var(--mana-gold-rgb), 0.14);
+  transition: color 360ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.bible-verse-liquid-hover {
+  position: relative;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .bible-verse-liquid-hover:hover {
+    color: #EDE8DC;
+    background-color: rgba(201, 162, 75, 0.06);
+    border-color: rgba(201, 162, 75, 0.16);
+  }
+
+  .wallpaper-branco .bible-verse-liquid-hover:hover,
+  .wallpaper-branco-suave .bible-verse-liquid-hover:hover,
+  .wallpaper-areia .bible-verse-liquid-hover:hover {
+    color: #1F1F1F;
+    background-color: rgba(154, 116, 32, 0.08);
+    border-color: rgba(154, 116, 32, 0.22);
+  }
+
+  .wallpaper-sepia .bible-verse-liquid-hover:hover,
+  .wallpaper-palha .bible-verse-liquid-hover:hover {
+    color: #3B2F20;
+    background-color: rgba(138, 101, 24, 0.09);
+    border-color: rgba(138, 101, 24, 0.24);
+  }
+
+  .bible-verse-liquid-hover-inline {
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+
+  .bible-verse-liquid-hover-inline:hover {
+    color: #EDE8DC;
+    background-color: rgba(201, 162, 75, 0.08);
+  }
+
+  .wallpaper-branco .bible-verse-liquid-hover-inline:hover,
+  .wallpaper-branco-suave .bible-verse-liquid-hover-inline:hover,
+  .wallpaper-areia .bible-verse-liquid-hover-inline:hover {
+    color: #1F1F1F;
+    background-color: rgba(154, 116, 32, 0.10);
+  }
+
+  .wallpaper-sepia .bible-verse-liquid-hover-inline:hover,
+  .wallpaper-palha .bible-verse-liquid-hover-inline:hover {
+    color: #3B2F20;
+    background-color: rgba(138, 101, 24, 0.11);
+  }
+}
+
+/* Transição suave e aveludada entre temas e formatos de página */
+html,
+body,
+#root,
+.mana-theme-shell,
+article#bible-reader-canvas,
+#filament-app-header,
+#filament-companion-sidebar {
+  transition: color 360ms cubic-bezier(0.4, 0, 0.2, 1),
+              background-color 360ms cubic-bezier(0.4, 0, 0.2, 1),
+              border-color 360ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Container de leitura adaptativo ao formato da tela e dos painéis */
+.bible-reader-adaptive-container {
+  container-type: inline-size;
+  container-name: bibleReader;
+  width: 100%;
+}
+
+/* Tipografia adaptativa com transição fluida ao redimensionar ou alternar painéis */
+.adaptive-verse-text {
+  transition: font-size 260ms cubic-bezier(0.16, 1, 0.3, 1),
+              line-height 260ms cubic-bezier(0.16, 1, 0.3, 1),
+              letter-spacing 260ms ease,
+              color 360ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Tema Claro (#FAF8F3, texto #1F1F1F) */
+.wallpaper-branco,
+.wallpaper-branco-suave {
+  --mana-ink: #1F1F1F;
+  --mana-gold: #9A7420;
+  --mana-gold-rgb: 154, 116, 32;
+  background-color: #FAF8F3;
+  background-image: none;
+  color: #1F1F1F;
+}
+
+.wallpaper-branco .bible-scripture-text,
+.wallpaper-branco-suave .bible-scripture-text {
+  color: #1F1F1F !important;
+  -webkit-text-fill-color: #1F1F1F;
+}
+
+/* Tema Sépia (#F4ECD8, texto #3B2F20, dourado mais escuro #8A6518) */
+.wallpaper-sepia,
+.wallpaper-palha {
+  --mana-ink: #3B2F20;
+  --mana-gold: #8A6518;
+  --mana-gold-rgb: 138, 101, 24;
+  background-color: #F4ECD8;
+  background-image: none;
+  color: #3B2F20;
+}
+
+.wallpaper-sepia .bible-scripture-text,
+.wallpaper-palha .bible-scripture-text {
+  color: #3B2F20 !important;
+  -webkit-text-fill-color: #3B2F20;
+}
+
+/* Papel de parede Areia */
+.wallpaper-areia {
+  --mana-ink: #1F1F1F;
+  --mana-gold: #9A7420;
+  --mana-gold-rgb: 154, 116, 32;
+  background-color: #F2EBDC;
+  background-image: none;
+  color: #1F1F1F;
+}
+
+.wallpaper-areia .bible-scripture-text {
+  color: #1F1F1F !important;
+  -webkit-text-fill-color: #1F1F1F;
+}
+
+/* Papel de parede Cinza-Grafite: off-white quente #EDE8DC */
+.wallpaper-grafite {
+  --mana-ink: #EDE8DC;
+  --mana-gold: #C9A24B;
+  --mana-gold-rgb: 201, 162, 75;
+  background-color: #141821;
+  background-image: linear-gradient(180deg, #1A202D 0%, #0E121B 100%);
+  background-attachment: fixed;
+  color: #EDE8DC;
+}
+
+.wallpaper-grafite .bible-scripture-text {
+  color: #EDE8DC !important;
+  -webkit-text-fill-color: #EDE8DC;
+}
+
+/* Tema Noite (#0B1A3A -> #060B1A): texto off-white quente #EDE8DC */
+.wallpaper-azul {
+  --mana-ink: #EDE8DC;
+  --mana-gold: #C9A24B;
+  --mana-gold-rgb: 201, 162, 75;
+  background-color: #060B1A;
+  background-image: linear-gradient(180deg, #0B1A3A 0%, #060B1A 100%);
+  background-attachment: fixed;
+  color: #EDE8DC;
+}
+
+.wallpaper-azul .bible-scripture-text {
+  color: #EDE8DC !important;
+  -webkit-text-fill-color: #EDE8DC;
+}
+
+/* Papel de parede Marrom Madeira Nobre: texto off-white quente #EDE8DC */
+.wallpaper-marrom {
+  --mana-ink: #EDE8DC;
+  --mana-gold: #C9A24B;
+  --mana-gold-rgb: 201, 162, 75;
+  background-color: #1B120C;
+  background-image: linear-gradient(180deg, #271A12 0%, #150E09 100%);
+  background-attachment: fixed;
+  color: #EDE8DC;
+}
+
+.wallpaper-marrom .bible-scripture-text {
+  color: #EDE8DC !important;
+  -webkit-text-fill-color: #EDE8DC;
+}
+
+/* Papel de parede Escuro Noturno (#0B1A3A -> #060B1A): texto off-white quente #EDE8DC */
+.wallpaper-preto,
+.wallpaper-escuro {
+  --mana-ink: #EDE8DC;
+  --mana-gold: #C9A24B;
+  --mana-gold-rgb: 201, 162, 75;
+  background-color: #060B1A;
+  background-image: linear-gradient(180deg, #0B1A3A 0%, #060B1A 100%);
+  background-attachment: fixed;
+  color: #EDE8DC;
+}
+
+.wallpaper-preto .bible-scripture-text,
+.wallpaper-escuro .bible-scripture-text {
+  color: #EDE8DC !important;
+  -webkit-text-fill-color: #EDE8DC;
+}
+
+@keyframes manaChapterReveal {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.mana-chapter-reveal {
+  animation: manaChapterReveal 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Animação de entrada da barra flutuante de seleção: fade + subida de 8px */
+@keyframes manaFloatBarIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.mana-float-bar-in {
+  animation: manaFloatBarIn 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes manaGlowPulse {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes manaShimmerSweep {
+  0% {
+    transform: translateX(-160%) skewX(-20deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.55;
+  }
+  65% {
+    transform: translateX(260%) skewX(-20deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(260%) skewX(-20deg);
+    opacity: 0;
+  }
+}
+
+@keyframes manaProgressGlide {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+.mana-golden-halo {
+  background: radial-gradient(circle, rgba(201, 162, 75, 0.30) 0%, rgba(201, 162, 75, 0.08) 48%, rgba(201, 162, 75, 0) 74%);
+  animation: manaGlowPulse 2.6s ease-in-out infinite;
+}
+
+.mana-shimmer-sweep {
+  background: linear-gradient(90deg, transparent 0%, rgba(237, 232, 220, 0.28) 50%, transparent 100%);
+  animation: manaShimmerSweep 2.4s ease-out infinite;
+}
+
+.mana-progress-glide {
+  animation: manaProgressGlide 1.35s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mana-chapter-reveal,
+  .mana-golden-halo,
+  .mana-shimmer-sweep,
+  .mana-progress-glide {
+    animation: none;
+  }
+}
